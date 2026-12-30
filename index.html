@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Validação - Certificados</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: #f3f4f6; color: #1f2937; display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* Cabeçalho */
+        header { background-color: #0b0f19; color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .logo-box { background: #1e293b; border: 1px solid #334155; padding: 6px 10px; border-radius: 6px; font-weight: bold; font-size: 14px; }
+        .brand-text h1 { font-size: 16px; font-weight: 700; }
+        .brand-text p { font-size: 12px; color: #9ca3af; }
+
+        /* Hero / Banner */
+        .hero { background: linear-gradient(180deg, #0b0f19 0%, #1e293b 100%); color: white; text-align: center; padding: 32px 20px 64px; }
+        .hero h2 { font-size: 26px; margin-bottom: 10px; }
+        .hero p { font-size: 14px; color: #cbd5e1; max-width: 340px; margin: 0 auto; }
+
+        /* Card Principal */
+        .container { max-width: 440px; width: 92%; margin: -40px auto 30px; background: white; border-radius: 20px; padding: 24px 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        .search-title { text-align: center; font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+        .search-sub { text-align: center; font-size: 13px; color: #6b7280; margin-bottom: 18px; }
+        
+        .input-box { width: 100%; padding: 14px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 15px; margin-bottom: 12px; }
+        .btn-group { display: flex; gap: 10px; margin-bottom: 18px; }
+        .btn-validar { flex: 1; background: #2563eb; color: white; border: none; padding: 14px; border-radius: 10px; font-weight: 600; font-size: 15px; cursor: pointer; }
+        .btn-limpar { background: #ef4444; color: white; border: none; width: 48px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+        
+        .status-msg { text-align: center; font-size: 13px; color: #6b7280; margin-bottom: 16px; }
+
+        /* Card de Resultado */
+        .result-card { border: 1px solid #e5e7eb; border-left: 5px solid #10b981; border-radius: 14px; padding: 18px; background: #ffffff; }
+        .badge-valid { display: inline-block; background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 20px; border: 1px solid #a7f3d0; float: right; margin-bottom: 12px; }
+        .clear { clear: both; }
+
+        .field { border-bottom: 1px solid #f3f4f6; padding: 10px 0; }
+        .field:last-of-type { border-bottom: none; }
+        .label { font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; margin-bottom: 3px; }
+        .value { font-size: 15px; font-weight: 700; color: #111827; }
+        .badge-hours { display: inline-block; background: #fef9c3; color: #854d0e; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 12px; margin-top: 2px; }
+
+        .btn-pdf { display: block; width: 100%; background: #2563eb; color: white; text-align: center; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: 600; margin: 18px 0 14px; }
+
+        /* Assinatura */
+        .signature-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .sig-title { font-size: 11px; font-weight: 700; color: #334155; }
+        .sig-badge { display: inline-block; background: #dcfce7; color: #166534; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin: 4px 0; }
+        .sig-hash { font-size: 11px; color: #64748b; font-family: monospace; }
+        .sig-seal { border: 1px solid #86efac; background: #f0fdf4; color: #15803d; padding: 8px 10px; border-radius: 8px; font-size: 10px; font-weight: 700; text-align: center; }
+
+        /* Rodapé */
+        footer { background: #0b0f19; color: #9ca3af; text-align: center; padding: 24px 16px; margin-top: auto; font-size: 12px; }
+        footer strong { color: white; font-size: 14px; display: block; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo-box">VSK</div>
+        <div class="brand-text">
+            <h1>VSK - Cursos</h1>
+            <p>Portal de Validação</p>
+        </div>
+    </div>
+</header>
+
+<div class="hero">
+    <h2>Verifique a autenticidade</h2>
+    <p>Consulte certificados e documentos emitidos pela instituição.</p>
+</div>
+
+<div class="container">
+    <div class="search-title">Consultar documento</div>
+    <div class="search-sub">Digite o código, ID, CPF ou e-mail conforme disponibilizado pela instituição.</div>
+
+    <input type="text" class="input-box" value="7OZZDF21" readonly>
+    <div class="btn-group">
+        <button class="btn-validar">Validar</button>
+        <button class="btn-limpar">✕</button>
+    </div>
+
+    <div class="status-msg">1 registro localizado e validado.</div>
+
+    <div class="result-card">
+        <span class="badge-valid">RECONHECIDO E VÁLIDO ✓</span>
+        <div class="clear"></div>
+
+        <div class="field">
+            <div class="label">ID Certificado</div>
+            <div class="value">7OZZDF21</div>
+        </div>
+
+        <div class="field">
+            <div class="label">Curso Completo</div>
+            <div class="value">CUIDADOR ESCOLAR</div>
+        </div>
+
+        <div class="field">
+            <div class="label">CH Curso</div>
+            <div class="badge-hours">80 horas</div>
+        </div>
+
+        <div class="field">
+            <div class="label">Dt. Início</div>
+            <div class="value">05/05/2026</div>
+        </div>
+
+        <div class="field">
+            <div class="label">Dt. Fim</div>
+            <div class="value">18/06/2026</div>
+        </div>
+
+        <div class="field">
+            <div class="label">Data</div>
+            <div class="value">05 de maio a 18 de junho de 2026</div>
+        </div>
+
+        <div class="field">
+            <div class="label">Dt. Emissão</div>
+            <div class="value">18 de junho 2026</div>
+        </div>
+
+        <div class="field">
+            <div class="label">Nome do Aluno</div>
+            <div class="value">FABIANE DE ALMEIDA MASSULLO</div>
+        </div>
+
+        <div class="field">
+            <div class="label">CPF</div>
+            <div class="value">***.277.872-**</div>
+        </div>
+
+        <!-- Coloque o link do seu Google Drive ou PDF no atributo href abaixo -->
+        <a href="SEU_LINK_DO_PDF_AQUI" target="_blank" class="btn-pdf">📄 Documento Original</a>
+
+        <div class="signature-box">
+            <div>
+                <div class="sig-title">🔒 ASSINATURA DE VALIDAÇÃO</div>
+                <div class="sig-badge">Integridade confirmada</div>
+                <div class="sig-hash">Hash: 37C1E516B880</div>
+            </div>
+            <div class="sig-seal">✓<br>VÁLIDO</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <strong>VSK - Cursos</strong>
+    CNPJ 48.997.766/0001-19
+</footer>
+
+</body>
+</html>
